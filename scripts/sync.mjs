@@ -54,15 +54,27 @@ for (const s of skills) {
   }
 }
 
-// 4. Record the pin.
-const upstream = {
-  repo: 'affaan-m/ECC',
-  branch: 'main',
-  commit,
-  version,
-  fetchedAt: new Date().toISOString(),
-};
-writeFileSync(join(root, 'upstream.json'), JSON.stringify(upstream, null, 2) + '\n');
+// 4. Record the pin. Leave the file byte-identical when the pin is unchanged so
+// a scheduled sync does not open a pull request for a timestamp-only change.
+const upstreamPath = join(root, 'upstream.json');
+let previous = null;
+try {
+  previous = JSON.parse(readFileSync(upstreamPath, 'utf8'));
+} catch {
+  previous = null;
+}
+if (previous && previous.commit === commit && previous.version === version) {
+  console.log(`  upstream pin unchanged (${commit.slice(0, 7)}); upstream.json left untouched`);
+} else {
+  const upstream = {
+    repo: 'affaan-m/ECC',
+    branch: 'main',
+    commit,
+    version,
+    fetchedAt: new Date().toISOString(),
+  };
+  writeFileSync(upstreamPath, JSON.stringify(upstream, null, 2) + '\n');
+}
 
 console.log(
   `\nDone. commit=${commit} version=${version || '(none)'} vendored=${vendored} missing=${missing.length}`,

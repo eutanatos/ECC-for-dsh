@@ -28,7 +28,7 @@ jobs:
         run: node scripts/sync.mjs
 
       - name: Install tooling
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Adapt skills
         run: node scripts/adapt.mjs
