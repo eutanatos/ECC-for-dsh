@@ -1,13 +1,13 @@
 {
   "$comment": "Curated ECC skill subset for the DSH adaptation. `enabled: false` excludes a skill. `overrides` may set a replacement `description` or `skipBody` (hand-tuned body lives in config/hand/). Growing the catalog = add an entry + re-run sync & adapt.",
   "skills": [
-    { "name": "tdd-workflow", "enabled": true },
+    { "name": "tdd-workflow", "enabled": true, "overrides": { "skipBody": true } },
     { "name": "verification-loop", "enabled": true },
     { "name": "security-review", "enabled": true },
-    { "name": "security-scan", "enabled": true },
+    { "name": "security-scan", "enabled": false, "reason": "Audits Claude Code .claude/ config via AgentShield; not portable to DSH. The security-review skill covers the review intent." },
     { "name": "coding-standards", "enabled": true },
     { "name": "search-first", "enabled": true },
-    { "name": "delivery-gate", "enabled": true },
+    { "name": "delivery-gate", "enabled": false, "reason": "Claude Code Stop hook; not portable to DSH. Its intent lives in the ecc-dsh persona plus the verification-loop skill." },
     { "name": "context-budget", "enabled": true },
     { "name": "docs-governance", "enabled": true },
     { "name": "conventional-commit-review", "enabled": true },

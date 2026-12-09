@@ -1,0 +1,33 @@
+{
+  "name": "@eutanatos/ecc-dsh",
+  "version": "0.1.0",
+  "description": "ECC operating discipline for DeepSeek Harness: a persona/instructions plugin plus adapted ECC skills.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "adapt": "node scripts/adapt.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/sync.mjs && node scripts/adapt.mjs && node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.4.2"
+  }
+}
