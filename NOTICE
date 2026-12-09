@@ -1,0 +1,18 @@
+ECC for DSH
+
+This project is derived from ECC, the agent harness performance optimization
+system, by affaan-m.
+
+  Upstream repository: https://github.com/affaan-m/ECC
+  Upstream license: MIT
+
+The adapted skills under `.agents/skills/` are derived works of ECC's skills
+(upstream `skills/<name>/SKILL.md`), transformed for DeepSeek Harness. Each
+adapted skill retains `metadata.origin: ECC`, a per-skill attribution header,
+and an `upstream` commit reference in its frontmatter.
+
+The `ecc-dsh` bundle's operating-discipline preamble is adapted from ECC's
+plan -> test -> implement -> review -> verify -> remember -> improve loop and
+from its manual-adaptation guidance (docs/MANUAL-ADAPTATION-GUIDE.md).
+
+This derived project is distributed under the MIT License (see LICENSE).
