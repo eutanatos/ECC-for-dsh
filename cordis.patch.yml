@@ -1,0 +1,4 @@
+- insert:
+    - id: ecc-dsh
+      name: '@eutanatos/ecc-dsh'
+      config: {}

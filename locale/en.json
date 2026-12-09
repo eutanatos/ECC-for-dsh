@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ECC for DSH",
+    "description": "Adds the ECC operating discipline (plan, test, implement, review, verify, remember, improve) as standing instructions, paired with adapted ECC skills.",
+    "detail": "docs/DETAIL.md"
+  }
+}
