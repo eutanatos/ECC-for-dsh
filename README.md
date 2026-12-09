@@ -57,9 +57,10 @@ node scripts/adapt.mjs       # vendor/ -> .agents/skills/ (deterministic transfo
 node scripts/validate.mjs    # validate frontmatter and no-Claude-leftovers rule
 ```
 
-`sync` needs network access; `adapt` and `validate` are pure filesystem. A
-GitHub Actions workflow (`.github/workflows/sync.yml`) re-runs the pipeline on
-a schedule and opens a pull request when upstream changes.
+Run `npm install` once so `adapt` and `validate` can use the `yaml`
+devDependency. `sync` needs network access; `adapt` and `validate` are pure
+filesystem. A GitHub Actions workflow (`.github/workflows/sync.yml`) re-runs
+the pipeline on a schedule and opens a pull request when upstream changes.
 
 To grow the catalog, add a skill name to `config/manifest.json` and re-run
 `sync` then `adapt`.
