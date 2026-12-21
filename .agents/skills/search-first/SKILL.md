@@ -9,10 +9,10 @@ license: MIT
 metadata:
   origin: ECC
   adaptedFor: dsh
-  upstream: 4adeee6732a12d1540f49a4d50a38ce8c97f9a53
+  upstream: 6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12
 ---
 
-> Adapted for DeepSeek Harness from [affaan-m/ECC](https://github.com/affaan-m/ECC) @ 4adeee6. MIT License.
+> Adapted for DeepSeek Harness from [affaan-m/ECC](https://github.com/affaan-m/ECC) @ 6dbeeef. MIT License.
 
 
 # /search-first — Research Before You Code
@@ -168,12 +168,14 @@ Result: Zero custom code, battle-tested solution
 
 ### Example 2: "Add HTTP client wrapper"
 ```
-Need: Resilient HTTP client with retries and timeout handling
-Search: npm "http client retry", PyPI "httpx retry"
-Found: got (Node) with retry plugin, httpx (Python) with built-in retry
-Action: ADOPT — use got/httpx directly with retry config
-Result: Zero custom code, production-proven libraries
+Need: Retry connection failures and HTTP 503 responses in a Python client
+Search: PyPI "httpx retry" and the HTTPX transport documentation
+Found: HTTPTransport(retries=...) retries ConnectError and ConnectTimeout
+Action: ADOPT HTTPX for connection retries and use a separate retry policy for HTTP 503
+Result: The client handles both failure types with explicit retry settings
 ```
+
+See the [HTTPX transport documentation](https://www.python-httpx.org/advanced/transports/#http-transport).
 
 ### Example 3: "Add config file linter"
 ```

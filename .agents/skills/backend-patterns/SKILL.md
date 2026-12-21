@@ -8,10 +8,10 @@ license: MIT
 metadata:
   origin: ECC
   adaptedFor: dsh
-  upstream: 4adeee6732a12d1540f49a4d50a38ce8c97f9a53
+  upstream: 6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12
 ---
 
-> Adapted for DeepSeek Harness from [affaan-m/ECC](https://github.com/affaan-m/ECC) @ 4adeee6. MIT License.
+> Adapted for DeepSeek Harness from [affaan-m/ECC](https://github.com/affaan-m/ECC) @ 6dbeeef. MIT License.
 
 
 # Backend Development Patterns
