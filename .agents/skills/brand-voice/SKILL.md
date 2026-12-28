@@ -8,10 +8,10 @@ license: MIT
 metadata:
   origin: ECC
   adaptedFor: dsh
-  upstream: 4adeee6732a12d1540f49a4d50a38ce8c97f9a53
+  upstream: 7959e91ab49718f7e82f63915193404b93ea316a
 ---
 
-> Adapted for DeepSeek Harness from [affaan-m/ECC](https://github.com/affaan-m/ECC) @ 4adeee6. MIT License.
+> Adapted for DeepSeek Harness from [affaan-m/ECC](https://github.com/affaan-m/ECC) @ 7959e91. MIT License.
 
 
 # Brand Voice
